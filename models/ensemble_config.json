@@ -1,0 +1,41 @@
+{
+  "design": "OR-ensemble: pair-level RF model OR window-level RF model OR standard-deviation rule (per-card regression-residual check added for enrolled cards)",
+  "baseline_pairs": 30,
+  "window_pairs": 10,
+  "limit_point": 0.995,
+  "pair_features": [
+    "dev_ppse_ms",
+    "dev_aid_ms",
+    "dev_gap_ms",
+    "z_ppse_ms",
+    "z_aid_ms",
+    "z_gap_ms"
+  ],
+  "window_features": [
+    "dev_ppse_ms",
+    "dev_aid_ms",
+    "dev_gap_ms",
+    "z_ppse_ms",
+    "z_aid_ms",
+    "z_gap_ms",
+    "sd_p",
+    "sd_ratio_p",
+    "range_p",
+    "sd_a",
+    "sd_ratio_a",
+    "range_a",
+    "sd_gap",
+    "sd_ratio_gap",
+    "range_gap"
+  ],
+  "limits": {
+    "pair_rf_model": 0.45722003556530916,
+    "window_rf_model": 0.8267878000710622,
+    "sd_rule_ms": 3.3072851757674875
+  },
+  "files_sha256": {
+    "pair_rf_model.joblib": "d467b579aa6b848f9ca8da25587bfa3c8699ed0cf3ef670568f4c277d08a49d4",
+    "window_rf_model.joblib": "d11019a6b1413eabc31533f6782033583d315b67b08c9e12b0497324b7cbd20d"
+  },
+  "how_the_limits_were_made": "99.5 % of the leave-one-card-out scores of all genuine windows (notebook Sections 4 and 10)"
+}

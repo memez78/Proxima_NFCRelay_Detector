@@ -1,0 +1,30 @@
+# secrets and accounts (never commit)
+.env
+.env.*
+*.key
+*.pem
+users.json
+
+# runtime data and logs (not shared)
+data/
+results/
+*.log
+demo/**/server_demo_*.csv
+*_session_*.csv
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# node / build caches (the served dist is kept on purpose)
+node_modules/
+.vite/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,10 @@
+PASS the saved models load and match the hashes in models/ensemble_config.json
+PASS a model file that does not match its hash is refused
+PASS a calm window fires no layer ({'pair_rf_model': False, 'window_rf_model': False, 'sd_rule': False})
+PASS a late-onset window 20 ms slower fires the RF models ({'pair_rf_model': True, 'window_rf_model': True, 'sd_rule': False})
+PASS a window whose PPSE times spread by about 6 ms fires the standard-deviation rule (6.067 ms > 3.31)
+PASS 29 baseline pairs are refused
+PASS the 15 window features are the ones named in the config
+PASS the ensemble runs on 27 real genuine windows of 3 recorded sessions (0 fired)
+
+8/8 passed

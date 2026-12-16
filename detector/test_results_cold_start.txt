@@ -1,0 +1,27 @@
+PASS detector/card_regression_detector.py unchanged (sha256)
+PASS research/card_regression/frozen/frozen_detector.py unchanged (sha256)
+PASS research/card_regression/frozen/frozen_detector_v2.py unchanged (sha256)
+PASS research/card_regression/frozen/frozen_params.json unchanged (sha256)
+PASS firmware/04_reader_firmware/04_reader_firmware.ino unchanged (sha256)
+PASS jitter limit 2.1033 ms = derived 98th percentile 2.1033 ms (1635 windows, 182 sessions, cards 6)
+PASS card_1 has a per-card regression-residual: assessment not applied, official V2 used alone
+PASS card_2 has a per-card regression-residual: assessment not applied, official V2 used alone
+PASS card_3 has a per-card regression-residual: assessment not applied, official V2 used alone
+PASS card_4 has a per-card regression-residual: assessment not applied, official V2 used alone
+PASS card_5 has a per-card regression-residual: assessment not applied, official V2 used alone
+PASS unknown card, calm genuine-like tap: NO ANOMALY OBSERVED (want NO ANOMALY OBSERVED), official V2 UNCERTAIN, jitter 0.22 ms
+PASS window 10 ms slower than the baseline: RELAY (want RELAY = official V2 RELAY)
+PASS jittered window, same median: SUSPICIOUS TIMING (want SUSPICIOUS TIMING), official V2 stays UNCERTAIN
+PASS constant 10 ms on all 40 pairs: NO ANOMALY OBSERVED (want NO ANOMALY OBSERVED, jitter not fired), limitation about steady relays listed
+PASS baseline jumped, window calm: INCONCLUSIVE (want INCONCLUSIVE, never RELAY), official withheld
+PASS baseline jumped and window jitters: SUSPICIOUS TIMING (want SUSPICIOUS TIMING), official withheld
+PASS 25 good pairs: INCONCLUSIVE (want INCONCLUSIVE), checks unavailable
+PASS a missing time in the tap: INCONCLUSIVE (want INCONCLUSIVE)
+PASS spikes on pairs 1 and 30 do not touch the jitter (0.217 = 0.217 ms), outcome NO ANOMALY OBSERVED
+PASS a spike on pair 31 is in the window: jitter 4.63 ms
+PASS jitter formula = sample SD (ddof 1) of PPSE, pairs 31-40
+PASS 600 random taps: official V2 inside the assessment = gapline.decide every time (0 differ), RELAY only when V2 says RELAY (0 not); outcomes {'RELAY': 225, 'SUSPICIOUS TIMING': 178, 'NO ANOMALY OBSERVED': 197}
+     recorded development taps as an unknown card: {'genuine': {'NO ANOMALY OBSERVED': 190, 'SUSPICIOUS TIMING': 3, 'RELAY': 1}, 'hop from first pair': {'SUSPICIOUS TIMING': 66, 'NO ANOMALY OBSERVED': 6, 'INCONCLUSIVE': 2, 'RELAY': 1}}
+PASS recorded genuine taps mostly NO ANOMALY OBSERVED, hop taps mostly flagged (consistency only, not validation)
+
+24/24 passed

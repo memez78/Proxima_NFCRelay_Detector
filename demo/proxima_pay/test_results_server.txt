@@ -1,0 +1,69 @@
+PASS /connect closes the old serial handle before opening a new one
+PASS /connect with firmware 06_new: reports 06_oled, extra OLED screens True
+PASS /connect with firmware 06_old: reports 06_oled, extra OLED screens False
+PASS /connect with firmware 04: reports 04_reader, extra OLED screens False
+PASS firmware 04: only the probe V was sent, nothing after it (['V,MEASURING'])
+PASS new 06: probe, then the READY screen (['V,MEASURING', 'V,READY'])
+PASS /connect refuses READY,original (503, says patched2): The firmware was built with the 'original' PN532 library, not 'patched...
+PASS /connect refuses READY,patched (503, says patched2): The firmware was built with the 'patched' PN532 library, not 'patched2...
+PASS a board stuck on 'OLED not found' gives that message: The board did not start: ERROR,OLED not found (check wiring, I2C address 0x3C).
+PASS real exchange(): both ok, request ids differ ['1', '2']
+PASS a reply that comes too late: first exchange fails (no wrong answer used), second gets ITS reply, stale lines skipped 1
+PASS firmware 06 source handles PING, ACT, REACT, C and V, every screen word the server sends ['MEASURING', 'READY', 'RETRY'], and echoes the request id in R replies
+PASS firmware 04 is unchanged (sha256 3a63aa22, recorded 3a63aa22)
+PASS installed PN532_SPI library = the project's patched2 copy (byte for byte)
+PASS /tap refuses with 503 when not connected
+PASS /tap refuses card_id 'card_9' with 400 and no verdict
+PASS /tap refuses card_id '' with 400 and no verdict
+PASS /tap refuses card_id None with 400 and no verdict
+PASS /tap refuses card_id 'CARD_1' with 400 and no verdict
+PASS GET / serves the built interface
+PASS identify_card adds the extra Le byte after a real 6700
+PASS relay OFF, card_2 in range: verdict GENUINE (want GENUINE) and equal to card_regression_detector.decide
+PASS relay OFF: none of the 80 exchanges went through the relay
+PASS the tap used 30 baseline pairs and 10 window pairs
+PASS the result lists the 40 measured pairs in order (for the page's timing chart)
+PASS OLED: MEASURING before the card restart, the verdict after, nothing else (['V,MEASURING', 'V,GENUINE'])
+PASS relay ON: all 80 exchanges, baseline included, went through the relay
+PASS relay ON (+10 ms from the first pair, gap in range): verdict RELAY (want RELAY, from the gap line)
+PASS relay ON: the result says which relay mode was used
+PASS laptop relay: the recorded hop spread has 6000 values around a median of 0 ms
+PASS laptop relay: the spread is not constant (SD 122.5 ms)
+PASS laptop relay: steady option on when asked
+PASS laptop relay: the steady option is off by default (varying delay)
+PASS replay profiles: recorded delays loaded {'wifi': 6200, 'hotspot': 4800}
+PASS replay profiles: wifi can be chosen, an unknown profile is refused (400), custom is the default
+PASS gap below card_2's range: V2 RELAY (want RELAY), V1 comparison UNCERTAIN (want UNCERTAIN), OLED gets V,RELAY
+PASS unknown card, same below-range pairs: NO_RELAY_SIGNS (want NO_RELAY_SIGNS: no per-card regression-residual, nothing fired), OLED gets V,PASSED, terminal action approve_pin_advised
+PASS card_6 (no usable line), nothing fired: NO_RELAY_SIGNS (want NO_RELAY_SIGNS, like an unknown card), terminal action approve_pin_advised
+PASS one failed pair: card restarted, next pair skipped, tap still decided (GENUINE)
+PASS 3 failed pairs in a row: 503, no verdict, OLED ends on V,RETRY (V,RETRY)
+PASS card not found at the start: 503, no verdict, OLED ends on V,RETRY (V,RETRY)
+PASS baseline that jumps 5 ms halfway: a verdict, not an error (changepoint z 11.44, verdict UNCERTAIN), models still scored, never approved
+PASS unknown card, baseline jumps halfway: UNCERTAIN (want RELAY or UNCERTAIN, never TIMING CHECK PASSED)
+PASS firmware 04: tap decided (GENUINE) and no V command sent
+PASS older 06: READY is sent instead of MEASURING / RETRY (['V,READY', 'V,READY'])
+PASS USB unplugged mid-tap: JSON 503 'The reader stopped answering (device disconnected)...', reader marked disconnected
+PASS real hop times out mid-tap: JSON 503 'The real network hop failed (timed out). Reco...', hop connection cleared
+PASS relay switch ON (real hop) with no hop connection: 503 before anything is measured
+PASS a second /tap while one is running: 409
+PASS /progress after a tap: {'baseline_done': 30, 'baseline_total': 30, 'in_progress': False, 'window_done': 10, 'window_total': 10}
+PASS /models, /select_model and /enroll no longer exist (404 / 405)
+PASS enrolled card_2, jittered window: verdict RELAY (want RELAY from the OR-ensemble), per-card check says GENUINE, standard-deviation rule fired True, extra assessment not applied
+PASS result has an ensemble block with three layers (['pair_rf_model', 'sd_rule', 'window_rf_model']), none fired on a calm tap, detector Hybrid detector
+PASS z-score rule fires alone, gap genuine, ensemble quiet: verdict GENUINE (want GENUINE), z shown 99.0
+PASS unknown card, calm tap: verdict NO_RELAY_SIGNS (want NO_RELAY_SIGNS), extra NO ANOMALY OBSERVED (want NO ANOMALY OBSERVED), OLED shows the official word (V,PASSED)
+PASS unknown card, jittered window: verdict RELAY (want RELAY from the OR-ensemble; per-card check UNCERTAIN), extra SUSPICIOUS TIMING (jitter 5.72 ms > 2.10), OLED V,RELAY
+PASS unknown card, window 10 ms slower: official RELAY, extra RELAY (both RELAY)
+PASS baseline jumps, unknown card: verdict UNCERTAIN (want UNCERTAIN), OLED V,UNCERTAIN, extra INCONCLUSIVE (want INCONCLUSIVE)
+PASS baseline jumps, unknown card: verdict RELAY (want RELAY), OLED V,RELAY, extra SUSPICIOUS TIMING (want SUSPICIOUS TIMING)
+PASS unknown card, tap stopped after 10 pairs: 503, extra INCONCLUSIVE (want INCONCLUSIVE)
+PASS demo log gets the extra outcome and jitter columns (server_demo_20261116.csv)
+PASS old-layout log of the same day is left alone; new rows go to *_with_assessment.csv
+PASS fast mode, calm tap: verdict NO_RELAY_SIGNS (want NO_RELAY_SIGNS), 20 pairs (want 20), used {'baseline': 10, 'window': 10}, OLED V,PASSED, per-card check not run: True
+PASS fast mode, progress totals are 10 + 10 (got 10 + 10)
+PASS fast mode, window 10 ms slower: verdict RELAY (want RELAY), fired {'pair_rf_model': True, 'sd_rule': False, 'window_rf_model': True}
+PASS fast mode, baseline jumps halfway: verdict UNCERTAIN (want UNCERTAIN or RELAY, never approved), jump True
+PASS normal mode is unchanged: verdict GENUINE (want GENUINE), pairs 40 (want 40), fast_mode False
+
+67/67 passed

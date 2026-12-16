@@ -1,0 +1,31 @@
+/* Reports page: configuration on the left, live preview on the right */
+.report-layout { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 1100px) { .report-layout { grid-template-columns: minmax(0, 1fr); } }
+
+.report-config { display: grid; gap: 18px; }
+.report-group { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.report-group > legend { padding: 0; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.report-type-card { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); cursor: pointer; }
+.report-type-card.on { border-color: var(--blue); background: var(--blue-soft); }
+.report-type-card input { grid-row: span 2; align-self: center; }
+.report-type-card b { color: var(--text-strong); font-size: 14px; }
+.report-type-card span { color: var(--muted); font-size: 13px; }
+
+.report-checks { display: grid; gap: 6px; max-height: 190px; overflow: auto; }
+.report-check { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--text); }
+.report-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* the preview is a document panel; colours come from the global variables */
+.report-sticky { position: sticky; top: 12px; }
+.report-doc { background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 24px; display: grid; gap: 12px; font-size: 14px; line-height: 1.5; }
+.report-doc h3 { font-size: 20px; color: var(--text-strong); }
+.report-doc h4 { font-size: 15px; color: var(--text-strong); margin-top: 6px; }
+.report-doc .report-watermark { font-weight: 700; font-size: 12px; letter-spacing: 0.04em; color: var(--amber-text); border: 1px dashed var(--amber-line); padding: 6px 10px; border-radius: 6px; }
+.report-doc .report-meta { color: var(--muted); font-size: 13px; }
+.report-doc table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.report-doc th, .report-doc td { text-align: left; padding: 6px 8px; border: 1px solid var(--line); }
+.report-doc th { background: var(--surface-2); }
+.report-empty { padding: 14px; border: 1px dashed var(--line-strong); border-radius: 6px; color: var(--muted); }
+
+.report-history-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

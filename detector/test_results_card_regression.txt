@@ -1,0 +1,26 @@
+PASS a changed frozen_params.json is refused
+PASS genuine, gap in range: V1 GENUINE (want GENUINE), V2 GENUINE (want GENUINE), same as frozen code
+PASS late-onset relay (+10 ms, layer 1): V1 RELAY (want RELAY), V2 RELAY (want RELAY), same as frozen code
+PASS relay from the first pair, gap in range, above the line: V1 RELAY (want RELAY), V2 RELAY (want RELAY), same as frozen code
+PASS relay from the first pair, gap BELOW range (the V2 rule): V1 UNCERTAIN (want UNCERTAIN), V2 RELAY (want RELAY), same as frozen code
+PASS gap ABOVE range (both abstain): V1 UNCERTAIN (want UNCERTAIN), V2 UNCERTAIN (want UNCERTAIN), same as frozen code
+PASS unknown card, no relay: V1 UNCERTAIN (want UNCERTAIN), V2 UNCERTAIN (want UNCERTAIN), same as frozen code
+PASS unknown card, gap far below every range (V2 still abstains: no line): V1 UNCERTAIN (want UNCERTAIN), V2 UNCERTAIN (want UNCERTAIN), same as frozen code
+PASS unknown card, late-onset relay (layer 1, new-card threshold): V1 RELAY (want RELAY), V2 RELAY (want RELAY), same as frozen code
+PASS card_6 (timing-unprotected), gap below its range: V1 UNCERTAIN (want UNCERTAIN), V2 UNCERTAIN (want UNCERTAIN), same as frozen code
+PASS card_6, late-onset relay (layer 1 still works): V1 RELAY (want RELAY), V2 RELAY (want RELAY), same as frozen code
+PASS gap exactly on gap_lo counts as inside the range (V2 GENUINE, frozen GENUINE, reason: gap inside the card's enrolled range)
+PASS gap exactly on gap_hi counts as inside the range (V2 GENUINE, frozen GENUINE, reason: gap inside the card's enrolled range)
+PASS refuses 29 baseline pairs
+PASS refuses 9 window pairs
+PASS refuses a missing time (NaN)
+PASS refuses a zero time
+PASS refuses an unknown version
+PASS data/test_only/real_hop_raed_top_hall: module = frozen code on 1420 of 1420 (window, version) decisions {'GENUINE': 394, 'RELAY': 894, 'UNCERTAIN': 132}
+PASS data/test_only/real_hop_iphone_hotspot: module = frozen code on 1086 of 1086 (window, version) decisions {'GENUINE': 266, 'RELAY': 716, 'UNCERTAIN': 104}
+PASS validation_wifi_2026_11 V1: module reproduces 230 of 230 saved decisions
+PASS validation_wifi_2026_11 V2: module reproduces 230 of 230 saved decisions
+PASS validation_hotspot_2026_11 V1: module reproduces 230 of 230 saved decisions
+PASS validation_hotspot_2026_11 V2: module reproduces 230 of 230 saved decisions
+
+24/24 passed

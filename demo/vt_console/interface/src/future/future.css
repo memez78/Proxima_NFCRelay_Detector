@@ -1,0 +1,52 @@
+/* Styles for the future-mode pages. Imported once by the integrator. */
+.sample-banner { margin-bottom: 16px; padding: 10px 16px; display: flex; gap: 12px; align-items: center; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text); font-size: 14px; }
+.sample-banner div { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sample-banner span { color: var(--muted); }
+
+.sample-tag { padding: 1px 6px; display: inline-block; border: 1px dashed var(--purple-line); border-radius: 6px; color: var(--muted); background: transparent; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+
+.future-status { min-height: 24px; padding: 0 8px; display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.future-status.working { color: var(--teal-text); border-color: var(--teal-line); background: var(--teal-soft); }
+.future-status.designed { border-style: dashed; color: var(--blue-text); border-color: var(--blue-line); }
+.future-status.needs { color: var(--amber-text); border-color: var(--amber-line); background: var(--amber-soft); }
+.future-status.notmeasured { border-style: dashed; color: var(--muted); }
+
+.depends-on { margin-top: 24px; }
+.depends-on ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; color: var(--text); font-size: 15px; }
+
+.future-page > section, .future-page > .panel { margin-top: 16px; }
+.future-page .table td, .future-page .table th { vertical-align: top; }
+.future-page .tab-body { margin-top: 16px; display: grid; gap: 16px; }
+.future-note { margin: 0; color: var(--muted); font-size: 14px; }
+.future-lines { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; }
+.future-form { display: grid; gap: 12px; max-width: 520px; }
+.future-form input:disabled { opacity: .6; }
+.template-box { padding: 12px 16px; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--code-bg); font-size: 15px; }
+.matrix-cell { text-align: center; }
+
+.flow-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.flow-steps li { padding: 6px 12px; display: flex; gap: 8px; align-items: center; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.flow-steps li.current { color: var(--text-strong); border-color: var(--blue); background: var(--blue-soft); }
+.flow-steps li.done { color: var(--text); }
+.template-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.template-card { padding: 14px; display: grid; gap: 6px; text-align: left; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--text); background: var(--surface-2); font-size: 14px; }
+.template-card b { font-size: 15px; }
+.template-card.on { border-color: var(--blue); background: var(--blue-soft); }
+.report-preview { padding: 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-2); display: grid; gap: 10px; font-size: 15px; }
+.report-preview h3 { font-size: 16px; }
+.preview-banner { padding: 8px 12px; border: 2px dashed var(--amber-line); border-radius: var(--radius); color: var(--amber-text); font-weight: 700; font-size: 14px; }
+
+/* Integrations and access: toolbar, status words with icons, name buttons. Colours come from index.css tokens only. */
+.int-toolbar { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.int-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.int-status { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.int-status.ok { color: var(--teal-text); }
+.int-status.setup { color: var(--amber-text); }
+.int-status.off { color: var(--muted); }
+.int-name { padding: 0; border: 0; color: var(--text-strong); background: transparent; font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.int-name:hover { color: var(--blue-text); }
+.int-name:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.detail-list { margin: 0; display: grid; gap: 8px; }
+.detail-list div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+.detail-list dt { color: var(--muted); font-size: 14px; }
+.detail-list dd { margin: 0; }
