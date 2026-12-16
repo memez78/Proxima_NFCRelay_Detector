@@ -6,9 +6,6 @@ ESP32 + PN532; the detector, collector, and demo run on a laptop. No RF/SDR
 hardware is used, and the method works only from data a reader can measure in
 software.
 
-> **Private project.** This repository is shared privately for review only.
-> It was carried out under a non-disclosure agreement with VirtuThinko.
-> Please do not redistribute or make it public. © 2026 Maryam Shaaban. All rights reserved.
 
 ## What is here
 
